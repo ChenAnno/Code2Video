@@ -185,14 +185,56 @@
                         Code2Video: A Code-centric Paradigm for Tutorial Video Generation
                     </a>
                 </h1> -->
-                <h1 class="display-2 fw-bold title text-white d-flex align-items-center justify-content-center">
-                    <img src="./assets/images/logo.ico" alt="Logo"
-                        style="height: 60px; width: 60px; margin-right: 15px;">
-                    <span>
-                        Code2Video: A Code-centric Paradigm<br>
+                <h1 class="display-2 fw-bold title text-white text-center">
+                    <!-- 第一行：Logo + 第一部分文字 -->
+                    <div class="d-flex align-items-center justify-content-center animate-fade-in">
+                        <img src="./assets/images/logo.ico" alt="Logo" class="animate-breath"
+                            style="height: 60px; width: 60px; margin-right: 15px;">
+                        <span>Code2Video: A Code-centric Paradigm</span>
+                    </div>
+                    <!-- 第二行：for Tutorial Video Generation -->
+                    <div class="animate-fade-in" style="animation-delay: 0.5s;">
                         for Tutorial Video Generation
-                    </span>
+                    </div>
                 </h1>
+
+                <!-- 动画样式 -->
+                <style>
+                    /* Logo 轻微呼吸动画 */
+                    @keyframes breath {
+
+                        0%,
+                        100% {
+                            transform: scale(1);
+                        }
+
+                        50% {
+                            transform: scale(1.1);
+                        }
+                    }
+
+                    .animate-breath {
+                        animation: breath 3s infinite ease-in-out;
+                    }
+
+                    /* 文字淡入动画 */
+                    @keyframes fadeIn {
+                        from {
+                            opacity: 0;
+                            transform: translateY(10px);
+                        }
+
+                        to {
+                            opacity: 1;
+                            transform: translateY(0);
+                        }
+                    }
+
+                    .animate-fade-in {
+                        opacity: 0;
+                        animation: fadeIn 1.2s forwards;
+                    }
+                </style>
 
 
                 <p class="author-list mt-4">
@@ -211,7 +253,8 @@
                 <p class="institution-list">
                     <a href='https://sites.google.com/view/showlab/home?authuser=0' target='_blank'
                         class="text-decoration-none text-light">
-                        Show Lab, National University of Singapore
+                        <a style="color: #70a8dc;">S</a><a style="color: #6fb051;">h</a><a style="color: #e06766;">o</a>
+                        Lab, National University of Singapore
                     </a>
                     <br>
                     <small><sup>*</sup> Equal Contribution</small>&emsp;
