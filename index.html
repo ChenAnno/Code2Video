@@ -353,7 +353,7 @@
                         </div>
                     </div>
 
-                    <!-- <div class="col" data-item>
+                    <div class="col" data-item>
                         <div class="card hover-card">
                             <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
                                 width="100%">
@@ -367,7 +367,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div> -->
+                    </div>
 
                     <div class="col" data-item>
                         <div class="card hover-card">
@@ -467,7 +467,7 @@
 
                 <div class="carousel-item active">
                     <div class="container">
-                        <div class="row row-cols-md-3 g-4" id="video-container">
+                        <div class="row row-cols-md-3 g-4" id="comparison-1">
 
                             <div class="col" style="width: 33%;">
                                 <h4><strong>Code2Video</strong>
@@ -512,7 +512,7 @@
 
                 <div class="carousel-item">
                     <div class="container">
-                        <div class="row row-cols-md-3 g-4" id="video-container">
+                        <div class="row row-cols-md-3 g-4" id="comparison-2">
 
                             <div class="col" style="width: 33%;">
                                 <h4><strong>Code2Video</strong>
@@ -557,7 +557,7 @@
 
                 <div class="carousel-item">
                     <div class="container">
-                        <div class="row row-cols-md-3 g-4" id="video-container">
+                        <div class="row row-cols-md-3 g-4" id="comparison-3">
 
                             <div class="col" style="width: 33%;">
                                 <h4><strong>Code2Video</strong>
@@ -666,7 +666,8 @@
         }
 
         // Get all the video elements and shuffle their order
-        const videoContainer = document.getElementById('video-container');
+        // const videoContainer = document.getElementById('video-container');
+        const videoContainer = document.getElementById('gallery-container');
         const videoElements = Array.from(videoContainer.querySelectorAll('.col[data-item]'));
         shuffleArray(videoElements);
 
