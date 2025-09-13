@@ -620,7 +620,7 @@
                 //     $('#loadMoreBtn').fadeOut();
                 // }
                 // 关键：在动画完成后再检查是否还有隐藏的元素
-                if ($('[data-item]:hidden').length === 0) {
+                if ($('[data-item]:hidden').length <= 2) {
                     $('#loadMoreBtn').fadeOut();
                 }
             });
