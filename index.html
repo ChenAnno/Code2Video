@@ -628,6 +628,34 @@
         });
     </script> -->
 
+    <!-- ====== CSS（确保即使视频未加载也占位） ====== -->
+    <style>
+        /* 保证 video 即使未加载也有可见区域，便于发现问题 */
+        #video-gallery .card video {
+            min-height: 140px;
+            background: #000;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* 标记无法访问的视频卡片 */
+        .video-missing {
+            position: relative;
+        }
+
+        .video-missing::after {
+            content: "Video not found";
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.6);
+            font-weight: 600;
+        }
+    </style>
+
     <script>
         // Function to shuffle an array randomly
         function shuffleArray(array) {
