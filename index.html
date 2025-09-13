@@ -616,7 +616,11 @@
                 hiddenItems.slice(0, 10).fadeIn(); // Adjust this number to show more or fewer items
 
                 // Optionally hide the "Load More" button if there are no more hidden items
-                if (hiddenItems.length <= 2) {
+                // if (hiddenItems.length <= 2) {
+                //     $('#loadMoreBtn').fadeOut();
+                // }
+                // 关键：在动画完成后再检查是否还有隐藏的元素
+                if ($('[data-item]:hidden').length === 0) {
                     $('#loadMoreBtn').fadeOut();
                 }
             });
