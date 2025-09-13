@@ -285,7 +285,7 @@
                         </div>
                     </div>
 
-                    <div class="col" data-item>
+                    <div class="col" data-item style="display:none;">
                         <div class="card hover-card">
                             <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
                                 width="100%">
@@ -301,7 +301,7 @@
                         </div>
                     </div>
 
-                    <div class="col" data-item>
+                    <div class="col" data-item style="display:none;">
                         <div class="card hover-card">
                             <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
                                 width="100%">
@@ -317,7 +317,7 @@
                         </div>
                     </div>
 
-                    <div class="col" data-item>
+                    <div class="col" data-item style="display:none;">
                         <div class="card hover-card">
                             <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
                                 width="100%">
@@ -333,7 +333,7 @@
                         </div>
                     </div>
 
-                    <div class="col" data-item>
+                    <div class="col" data-item style="display:none;">
                         <div class="card hover-card">
                             <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
                                 width="100%">
@@ -349,7 +349,7 @@
                         </div>
                     </div>
 
-                    <div class="col" data-item>
+                    <div class="col" data-item style="display:none;">
                         <div class="card hover-card">
                             <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
                                 width="100%">
@@ -365,7 +365,7 @@
                         </div>
                     </div>
 
-                    <div class="col" data-item>
+                    <div class="col" data-item style="display:none;">
                         <div class="card hover-card">
                             <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
                                 width="100%">
@@ -613,7 +613,7 @@
         $(document).ready(function () {
             $('#loadMoreBtn').click(function () {
                 const hiddenItems = $('[data-item]:hidden');
-                hiddenItems.slice(0, 2).fadeIn(); // Adjust this number to show more or fewer items
+                hiddenItems.slice(0, 6).fadeIn(); // Adjust this number to show more or fewer items
 
                 // Optionally hide the "Load More" button if there are no more hidden items
                 if (hiddenItems.length <= 2) {
