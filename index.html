@@ -454,307 +454,358 @@
             </div>
         </div>
 
-        <!-- <div id="myCarousel" class="carousel slide py-5" data-bs-ride="carousel"> -->
-        <div id="myCarousel" class="carousel slide py-5 bg-white text-dark" data-bs-ride="carousel"></div>
+        <!-- 局部样式：白底黑字 -->
+        <style>
+            .carousel-light {
+                background-color: #fff;
+                color: #000;
+            }
 
-            <h1>Comparison</h1>
-            </br>
+            .carousel-light h1,
+            .carousel-light h4,
+            .carousel-light h5,
+            .carousel-light p,
+            .carousel-light .card-body {
+                color: #000 !important;
+            }
 
-            <div class="carousel-indicators">
-                <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active"
-                    aria-current="true" aria-label="Slide 1"></button>
-                <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
-                <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
-                <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
-                <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
-                <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="5" aria-label="Slide 6"></button>
+            /* 指示点（小圆点） */
+            .carousel-light .carousel-indicators [data-bs-target] {
+                background-color: #000;
+            }
+
+            .carousel-light .carousel-indicators .active {
+                background-color: #000;
+            }
+
+            /* 左右箭头（使用 filter 让白色箭头变黑或直接反色） */
+            .carousel-light .carousel-control-prev-icon,
+            .carousel-light .carousel-control-next-icon {
+                filter: invert(1) grayscale(1);
+            }
+
+            /* 卡片背景与边框（避免默认深色主题影响） */
+            .carousel-light .card {
+                background-color: #fff;
+                border: 1px solid #e5e5e5;
+            }
+
+            /* 覆盖你之前 hover-card 的深色悬浮层（若有） */
+            .carousel-light .hover-card .hover-text {
+                color: #000;
+                /* 若有背景半透明层且为深色，可改为浅背景 */
+                /* background-color: rgba(255,255,255,0.7); */
+            }
+        </style>
+        <div class="carousel-light">
+
+            <div id="myCarousel" class="carousel slide py-5" data-bs-ride="carousel">
+
+                <h1>Comparison</h1>
+                </br>
+
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="0" class="active"
+                        aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="1"
+                        aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="2"
+                        aria-label="Slide 3"></button>
+                    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="3"
+                        aria-label="Slide 4"></button>
+                    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="4"
+                        aria-label="Slide 5"></button>
+                    <button type="button" data-bs-target="#myCarousel" data-bs-slide-to="5"
+                        aria-label="Slide 6"></button>
+                </div>
+
+                <div class="carousel-inner">
+
+                    <div class="carousel-item active">
+                        <div class="container">
+                            <div class="row row-cols-md-3 g-4" id="comparison-1">
+                                <div class="col" style="width: 33%;">
+                                    <h4>Veo3</h4>
+                                    <div class="card hover-card">
+                                        <video class="card-img-top card-img-bottom" muted autoplay="autoplay"
+                                            loop="loop" width="100%">
+                                            <source src="./assets/videos/comparison/veo3/01.mp4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+
+                                <div class="col" style="width: 33%;">
+                                    <h4>Wan-2.2</h4>
+                                    <div class="card hover-card">
+                                        <video class="card-img-top card-img-bottom" muted autoplay="autoplay"
+                                            loop="loop" width="100%">
+                                            <source src="./assets/videos/comparison/wan/Hanoi.mp4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+
+                                <div class="col" style="width: 33%;">
+                                    <h4><strong style="color: #e06766;">Code2Video</strong></h4>
+                                    <div class="card hover-card">
+                                        <video class="card-img-top card-img-bottom" muted autoplay="autoplay"
+                                            loop="loop" width="100%">
+                                            <source src="./assets/videos/gallery/01.mp4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+                            </br>
+                            <h5 style="font-style: italic;"> Hanoi Problem </h5>
+
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <div class="container">
+                            <div class="row row-cols-md-3 g-4" id="comparison-2">
+
+                                <div class="col" style="width: 33%;">
+                                    <h4>Veo3</h4>
+                                    <div class="card hover-card">
+                                        <video class="card-img-top card-img-bottom" muted autoplay="autoplay"
+                                            loop="loop" width="100%">
+                                            <source src="./assets/videos/comparison/veo3/euler.mp4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+
+                                <div class="col" style="width: 33%;">
+                                    <h4>Wan-2.2</h4>
+                                    <div class="card hover-card">
+                                        <video class="card-img-top card-img-bottom" muted autoplay="autoplay"
+                                            loop="loop" width="100%">
+                                            <source src="./assets/videos/comparison/wan/euler.mp4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+
+                                <div class="col" style="width: 33%;">
+                                    <h4><strong style="color: #e06766;">Code2Video</strong></h4>
+                                    <div class="card hover-card">
+                                        <video class="card-img-top card-img-bottom" muted autoplay="autoplay"
+                                            loop="loop" width="100%">
+                                            <source src="./assets/videos/gallery/06.mp4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            </br>
+                            <h5 style="font-style: italic;"> Euler's Formula -> e^πi = -1 </h5>
+
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <div class="container">
+                            <div class="row row-cols-md-3 g-4" id="comparison-3">
+
+                                <div class="col" style="width: 33%;">
+                                    <h4>Veo3</h4>
+                                    <div class="card hover-card">
+                                        <video class="card-img-top card-img-bottom" muted autoplay="autoplay"
+                                            loop="loop" width="100%">
+                                            <source src="./assets/videos/comparison/veo3/03.mp4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+
+                                <div class="col" style="width: 33%;">
+                                    <h4>Wan-2.2</h4>
+                                    <div class="card hover-card">
+                                        <video class="card-img-top card-img-bottom" muted autoplay="autoplay"
+                                            loop="loop" width="100%">
+                                            <source src="./assets/videos/comparison/wan/03.mp4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+
+                                <div class="col" style="width: 33%;">
+                                    <h4><strong style="color: #e06766;">Code2Video</strong></h4>
+                                    </h4>
+                                    <div class="card hover-card">
+                                        <video class="card-img-top card-img-bottom" muted autoplay="autoplay"
+                                            loop="loop" width="100%">
+                                            <source src="./assets/videos/gallery/04.mp4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            </br>
+                            <h5 style="font-style: italic;"> Space-filling Curves </h5>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <div class="container">
+                            <div class="row row-cols-md-3 g-4" id="comparison-3">
+
+                                <div class="col" style="width: 33%;">
+                                    <h4>Veo3</h4>
+                                    <div class="card hover-card">
+                                        <video class="card-img-top card-img-bottom" muted autoplay="autoplay"
+                                            loop="loop" width="100%">
+                                            <source src="./assets/videos/comparison/veo3/LLM.mp4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+
+                                <div class="col" style="width: 33%;">
+                                    <h4>Wan-2.2</h4>
+                                    <div class="card hover-card">
+                                        <video class="card-img-top card-img-bottom" muted autoplay="autoplay"
+                                            loop="loop" width="100%">
+                                            <source src="./assets/videos/comparison/wan/LLM.mp4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+
+                                <div class="col" style="width: 33%;">
+                                    <h4><strong style="color: #e06766;">Code2Video</strong></h4>
+                                    </h4>
+                                    <div class="card hover-card">
+                                        <video class="card-img-top card-img-bottom" muted autoplay="autoplay"
+                                            loop="loop" width="100%">
+                                            <source src="./assets/videos/gallery/09.mp4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            </br>
+                            <h5 style="font-style: italic;"> Large Language Model </h5>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <div class="container">
+                            <div class="row row-cols-md-3 g-4" id="comparison-3">
+
+                                <div class="col" style="width: 33%;">
+                                    <h4>Veo3</h4>
+                                    <div class="card hover-card">
+                                        <video class="card-img-top card-img-bottom" muted autoplay="autoplay"
+                                            loop="loop" width="100%">
+                                            <source src="./assets/videos/comparison/veo3/determinant.mp4"
+                                                type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+
+                                <div class="col" style="width: 33%;">
+                                    <h4>Wan-2.2</h4>
+                                    <div class="card hover-card">
+                                        <video class="card-img-top card-img-bottom" muted autoplay="autoplay"
+                                            loop="loop" width="100%">
+                                            <source src="./assets/videos/comparison/wan/determinant.mp4"
+                                                type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+
+                                <div class="col" style="width: 33%;">
+                                    <h4><strong style="color: #e06766;">Code2Video</strong></h4>
+                                    </h4>
+                                    <div class="card hover-card">
+                                        <video class="card-img-top card-img-bottom" muted autoplay="autoplay"
+                                            loop="loop" width="100%">
+                                            <source src="./assets/videos/gallery/08.mp4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            </br>
+                            <h5 style="font-style: italic;"> The Determinant </h5>
+                        </div>
+                    </div>
+
+                    <div class="carousel-item">
+                        <div class="container">
+                            <div class="row row-cols-md-3 g-4" id="comparison-3">
+
+                                <div class="col" style="width: 33%;">
+                                    <h4>Veo3</h4>
+                                    <div class="card hover-card">
+                                        <video class="card-img-top card-img-bottom" muted autoplay="autoplay"
+                                            loop="loop" width="100%">
+                                            <source src="./assets/videos/comparison/veo3/fourier.mp4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+
+                                <div class="col" style="width: 33%;">
+                                    <h4>Wan-2.2</h4>
+                                    <div class="card hover-card">
+                                        <video class="card-img-top card-img-bottom" muted autoplay="autoplay"
+                                            loop="loop" width="100%">
+                                            <source src="./assets/videos/comparison/wan/fourier.mp4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+
+                                <div class="col" style="width: 33%;">
+                                    <h4><strong style="color: #e06766;">Code2Video</strong></h4>
+                                    </h4>
+                                    <div class="card hover-card">
+                                        <video class="card-img-top card-img-bottom" muted autoplay="autoplay"
+                                            loop="loop" width="100%">
+                                            <source src="./assets/videos/gallery/07.mp4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            </br>
+                            <h5 style="font-style: italic;"> Pure Fourier Series </h5>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
             </div>
-
-            <div class="carousel-inner">
-
-                <div class="carousel-item active">
-                    <div class="container">
-                        <div class="row row-cols-md-3 g-4" id="comparison-1">
-                            <div class="col" style="width: 33%;">
-                                <h4>Veo3</h4>
-                                <div class="card hover-card">
-                                    <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
-                                        width="100%">
-                                        <source src="./assets/videos/comparison/veo3/01.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-                            </div>
-
-                            <div class="col" style="width: 33%;">
-                                <h4>Wan-2.2</h4>
-                                <div class="card hover-card">
-                                    <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
-                                        width="100%">
-                                        <source src="./assets/videos/comparison/wan/Hanoi.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-                            </div>
-
-                            <div class="col" style="width: 33%;">
-                                <h4><strong style="color: #e06766;">Code2Video</strong></h4>
-                                <div class="card hover-card">
-                                    <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
-                                        width="100%">
-                                        <source src="./assets/videos/gallery/01.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-                            </div>
-
-
-                        </div>
-
-                        </br>
-                        <h5 style="font-style: italic;"> Hanoi Problem </h5>
-
-                    </div>
-                </div>
-
-                <div class="carousel-item">
-                    <div class="container">
-                        <div class="row row-cols-md-3 g-4" id="comparison-2">
-
-                            <div class="col" style="width: 33%;">
-                                <h4>Veo3</h4>
-                                <div class="card hover-card">
-                                    <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
-                                        width="100%">
-                                        <source src="./assets/videos/comparison/veo3/euler.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-                            </div>
-
-                            <div class="col" style="width: 33%;">
-                                <h4>Wan-2.2</h4>
-                                <div class="card hover-card">
-                                    <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
-                                        width="100%">
-                                        <source src="./assets/videos/comparison/wan/euler.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-                            </div>
-
-                            <div class="col" style="width: 33%;">
-                                <h4><strong style="color: #e06766;">Code2Video</strong></h4>
-                                <div class="card hover-card">
-                                    <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
-                                        width="100%">
-                                        <source src="./assets/videos/gallery/06.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        </br>
-                        <h5 style="font-style: italic;"> Euler's Formula -> e^πi = -1 </h5>
-
-                    </div>
-                </div>
-
-                <div class="carousel-item">
-                    <div class="container">
-                        <div class="row row-cols-md-3 g-4" id="comparison-3">
-
-                            <div class="col" style="width: 33%;">
-                                <h4>Veo3</h4>
-                                <div class="card hover-card">
-                                    <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
-                                        width="100%">
-                                        <source src="./assets/videos/comparison/veo3/03.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-                            </div>
-
-                            <div class="col" style="width: 33%;">
-                                <h4>Wan-2.2</h4>
-                                <div class="card hover-card">
-                                    <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
-                                        width="100%">
-                                        <source src="./assets/videos/comparison/wan/03.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-                            </div>
-
-                            <div class="col" style="width: 33%;">
-                                <h4><strong style="color: #e06766;">Code2Video</strong></h4>
-                                </h4>
-                                <div class="card hover-card">
-                                    <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
-                                        width="100%">
-                                        <source src="./assets/videos/gallery/04.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        </br>
-                        <h5 style="font-style: italic;"> Space-filling Curves </h5>
-                    </div>
-                </div>
-
-                <div class="carousel-item">
-                    <div class="container">
-                        <div class="row row-cols-md-3 g-4" id="comparison-3">
-
-                            <div class="col" style="width: 33%;">
-                                <h4>Veo3</h4>
-                                <div class="card hover-card">
-                                    <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
-                                        width="100%">
-                                        <source src="./assets/videos/comparison/veo3/LLM.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-                            </div>
-
-                            <div class="col" style="width: 33%;">
-                                <h4>Wan-2.2</h4>
-                                <div class="card hover-card">
-                                    <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
-                                        width="100%">
-                                        <source src="./assets/videos/comparison/wan/LLM.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-                            </div>
-
-                            <div class="col" style="width: 33%;">
-                                <h4><strong style="color: #e06766;">Code2Video</strong></h4>
-                                </h4>
-                                <div class="card hover-card">
-                                    <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
-                                        width="100%">
-                                        <source src="./assets/videos/gallery/09.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        </br>
-                        <h5 style="font-style: italic;"> Large Language Model </h5>
-                    </div>
-                </div>
-
-                <div class="carousel-item">
-                    <div class="container">
-                        <div class="row row-cols-md-3 g-4" id="comparison-3">
-
-                            <div class="col" style="width: 33%;">
-                                <h4>Veo3</h4>
-                                <div class="card hover-card">
-                                    <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
-                                        width="100%">
-                                        <source src="./assets/videos/comparison/veo3/determinant.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-                            </div>
-
-                            <div class="col" style="width: 33%;">
-                                <h4>Wan-2.2</h4>
-                                <div class="card hover-card">
-                                    <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
-                                        width="100%">
-                                        <source src="./assets/videos/comparison/wan/determinant.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-                            </div>
-
-                            <div class="col" style="width: 33%;">
-                                <h4><strong style="color: #e06766;">Code2Video</strong></h4>
-                                </h4>
-                                <div class="card hover-card">
-                                    <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
-                                        width="100%">
-                                        <source src="./assets/videos/gallery/08.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        </br>
-                        <h5 style="font-style: italic;"> The Determinant </h5>
-                    </div>
-                </div>
-
-                <div class="carousel-item">
-                    <div class="container">
-                        <div class="row row-cols-md-3 g-4" id="comparison-3">
-
-                            <div class="col" style="width: 33%;">
-                                <h4>Veo3</h4>
-                                <div class="card hover-card">
-                                    <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
-                                        width="100%">
-                                        <source src="./assets/videos/comparison/veo3/fourier.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-                            </div>
-
-                            <div class="col" style="width: 33%;">
-                                <h4>Wan-2.2</h4>
-                                <div class="card hover-card">
-                                    <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
-                                        width="100%">
-                                        <source src="./assets/videos/comparison/wan/fourier.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-                            </div>
-
-                            <div class="col" style="width: 33%;">
-                                <h4><strong style="color: #e06766;">Code2Video</strong></h4>
-                                </h4>
-                                <div class="card hover-card">
-                                    <video class="card-img-top card-img-bottom" muted autoplay="autoplay" loop="loop"
-                                        width="100%">
-                                        <source src="./assets/videos/gallery/07.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        </br>
-                        <h5 style="font-style: italic;"> Pure Fourier Series </h5>
-                    </div>
-                </div>
-
-
-            </div>
-
-            <button class="carousel-control-prev" type="button" data-bs-target="#myCarousel" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#myCarousel" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-            </button>
         </div>
-
 
         <div class="album py-5 col-lg-5 mx-auto bg-dark text-white">
             <div class="container">
@@ -762,10 +813,12 @@
                 </br>
 
                 <p style="text-align: justify;">
-                    While recent generative models advance pixel-space video synthesis, they remain limited in producing
+                    While recent generative models advance pixel-space video synthesis, they remain limited in
+                    producing
                     professional ecu videos, which demand disciplinary knowledge, precise visual structures, and
                     coherent transitions, limiting their applicabilityl in educational scenarios. Intuitively, such
-                    requirements are better addressed through the manipulation of a renderable environment, which can be
+                    requirements are better addressed through the manipulation of a renderable environment, which
+                    can be
                     explicitly controlled via logical commands (<i>e.g., code</i>). In this work, we propose
                     <b>Code2Video</b>, a
                     codecentric agent framework for generating educational videos via executable Python code. The
@@ -775,13 +828,15 @@
                     coherent flows and prepares corresponding visual assets; <i>(ii) Coder</i>, which converts
                     structured
                     instructions into executable Python codes while incorporating scope-guided auto-fix to enhance
-                    efficiency; and <i>(iii) Critic</i>, which leverages vision-language models (VLM) with anchor visual
+                    efficiency; and <i>(iii) Critic</i>, which leverages vision-language models (VLM) with anchor
+                    visual
                     prompts to refine spatial layout and ensure clarity. To support systemati evaluation, we build
                     <b>MMMC</b>,
                     a benchmark of professionally produced, long-form, disciplinespecific educational videos. We
                     evaluate
                     MMMC across diverse dimensions, including VLM-as-a-Judge aesthetic scores, code efficiency, and
-                    particularly, <b>TeachQuiz</b>, a novel end-to-end knowledge transfer measured by a VLM's ability to
+                    particularly, <b>TeachQuiz</b>, a novel end-to-end knowledge transfer measured by a VLM's
+                    ability to
                     learn
                     from the generated videos. Our results demonstrate the potential of Code2Video as a scalable,
                     interpretable, and controllable approach for educational video generation.
@@ -796,9 +851,11 @@
                 </br>
 
                 <p style="text-align: justify;">
-                    <b>Illustration of Code2Video.</b> Given a user inquiry, Code2Video aims to render an educational
+                    <b>Illustration of Code2Video.</b> Given a user inquiry, Code2Video aims to render an
+                    educational
                     video
-                    via Manim code writing: (i) the Planner converts a learning topic into a storyboard and retrieves
+                    via Manim code writing: (i) the Planner converts a learning topic into a storyboard and
+                    retrieves
                     visual assets; (ii) the Coder performs parallel code synthesis with scope-guided refinement to
                     ensure efficiency and temporal consistency; (iii) the Critic uses anchor visual prompts to
                     iteratively adjust spatial layout and clarity, yielding reproducible, pedagogically structured
