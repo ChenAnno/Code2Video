@@ -6,7 +6,7 @@
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Code2Video: A Code-centric Paradigm for Tutorial Video Generation">
+    <meta name="description" content="Code2Video: A Code-centric Paradigm for Educational Video Generation">
     <meta name="generator" content="Hugo 0.115.4">
     <title>Code2Video</title>
 
@@ -126,10 +126,15 @@
 
     <main>
 
-        <section class="text-center container-fluid min-vh-100 d-flex align-items-center justify-content-center"
-            style="background-color: black;">
+        <section
+            class="text-center container-fluid min-vh-100 d-flex align-items-center justify-content-center position-relative"
+            style="background-color: black; overflow: hidden;">
 
-            <div class="mx-auto text-white" style="opacity: 0.95;">
+            <!-- Matrix Rain 背景 -->
+            <canvas id="matrixRain"></canvas>
+
+            <!-- 前景内容 -->
+            <div class="mx-auto text-white position-relative" style="opacity: 0.95; z-index: 2;">
                 <h1 class="display-2 fw-bold title text-white text-center">
                     <div class="d-flex align-items-center justify-content-center animate-fade-in">
                         <img src="./assets/images/logo.ico" alt="Logo" class="animate-breath"
@@ -137,46 +142,9 @@
                         <span>Code2Video: A Code-centric Paradigm</span>
                     </div>
                     <div class="animate-fade-in" style="animation-delay: 0.5s;">
-                        for Tutorial Video Generation
+                        for Educational Video Generation
                     </div>
                 </h1>
-                <style>
-                    /* Logo 轻微呼吸动画 */
-                    @keyframes breath {
-
-                        0%,
-                        100% {
-                            transform: scale(1);
-                        }
-
-                        50% {
-                            transform: scale(1.1);
-                        }
-                    }
-
-                    .animate-breath {
-                        animation: breath 3s infinite ease-in-out;
-                    }
-
-                    /* 文字淡入动画 */
-                    @keyframes fadeIn {
-                        from {
-                            opacity: 0;
-                            transform: translateY(10px);
-                        }
-
-                        to {
-                            opacity: 1;
-                            transform: translateY(0);
-                        }
-                    }
-
-                    .animate-fade-in {
-                        opacity: 0;
-                        animation: fadeIn 1.2s forwards;
-                    }
-                </style>
-
 
                 <p class="author-list mt-4">
                     <a href='https://chenanno.github.io/' target='_blank' class="text-decoration-none text-light">
@@ -216,7 +184,98 @@
                 </p>
             </div>
 
+            <!-- 动画样式 -->
+            <style>
+                /* Matrix Rain 背景 */
+                #matrixRain {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    z-index: 1;
+                }
+
+                /* Logo 轻微呼吸动画 */
+                @keyframes breath {
+
+                    0%,
+                    100% {
+                        transform: scale(1);
+                    }
+
+                    50% {
+                        transform: scale(1.1);
+                    }
+                }
+
+                .animate-breath {
+                    animation: breath 3s infinite ease-in-out;
+                }
+
+                /* 文字淡入动画 */
+                @keyframes fadeIn {
+                    from {
+                        opacity: 0;
+                        transform: translateY(10px);
+                    }
+
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+
+                .animate-fade-in {
+                    opacity: 0;
+                    animation: fadeIn 1.2s forwards;
+                }
+            </style>
+
+            <!-- Matrix Rain 脚本 -->
+            <script>
+                const canvas = document.getElementById('matrixRain');
+                const ctx = canvas.getContext('2d');
+
+                // 调整画布大小
+                canvas.height = window.innerHeight;
+                canvas.width = window.innerWidth;
+
+                const letters = 'アァイィウヴエェオカガキギクケゲコゴサザシジスズセゼソゾタダチッヂツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモヤユヨラリルレロワヰヱヲンABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+                const lettersArray = letters.split('');
+
+                const fontSize = 16;
+                const columns = canvas.width / fontSize; // 列数
+                const drops = Array(Math.floor(columns)).fill(1);
+
+                function draw() {
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    ctx.fillStyle = '#0F0'; // 绿色
+                    ctx.font = fontSize + 'px monospace';
+
+                    for (let i = 0; i < drops.length; i++) {
+                        const text = lettersArray[Math.floor(Math.random() * lettersArray.length)];
+                        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                            drops[i] = 0;
+                        }
+                        drops[i]++;
+                    }
+                }
+
+                setInterval(draw, 33);
+
+                // 自适应窗口大小
+                window.addEventListener('resize', () => {
+                    canvas.height = window.innerHeight;
+                    canvas.width = window.innerWidth;
+                });
+            </script>
         </section>
+
 
         <div class="album py-5 bg-body-tertiary">
             <div class="container">
@@ -397,12 +456,13 @@
 
                 <p style="text-align: justify;">
                     While recent generative models advance pixel-space video synthesis, they remain limited in producing
-                    professional tutorial videos, which demand disciplinary knowledge, precise visual structures, and
+                    professional ecu videos, which demand disciplinary knowledge, precise visual structures, and
                     coherent transitions, limiting their applicabilityl in educational scenarios. Intuitively, such
                     requirements are better addressed through the manipulation of a renderable environment, which can be
                     explicitly controlled via logical commands (<i>e.g., code</i>). In this work, we propose
                     <b>Code2Video</b>, a
-                    codecentric agent framework for generating tutorial videos via executable Python code. The framework
+                    codecentric agent framework for generating educational videos via executable Python code. The
+                    framework
                     comprises three collaborative agents: <i>(i) Planner</i>, which structures lecture content into
                     temporally
                     coherent flows and prepares corresponding visual assets; <i>(ii) Coder</i>, which converts
@@ -411,12 +471,13 @@
                     efficiency; and <i>(iii) Critic</i>, which leverages vision-language models (VLM) with anchor visual
                     prompts to refine spatial layout and ensure clarity. To support systemati evaluation, we build
                     <b>MMMC</b>,
-                    a benchmark of professionally produced, long-form, disciplinespecific tutorial videos. We evaluate
+                    a benchmark of professionally produced, long-form, disciplinespecific educational videos. We
+                    evaluate
                     MMMC across diverse dimensions, including VLM-as-a-Judge aesthetic scores, code efficiency, and
                     particularly, <b>TeachQuiz</b>, a novel end-to-end knowledge transfer measured by a VLM's ability to
                     learn
                     from the generated videos. Our results demonstrate the potential of Code2Video as a scalable,
-                    interpretable, and controllable approach for tutorial video generation.
+                    interpretable, and controllable approach for educational video generation.
                 </p>
             </div>
         </div>
@@ -428,8 +489,9 @@
                 </br>
 
                 <p style="text-align: justify;">
-                    <b>Illustration of Code2Video.</b> Given a user inquiry, Code2Video aims to render a tutorial video
-                    via Manim code writing: (i) the Planner converts a tutorial topic into a storyboard and retrieves
+                    <b>Illustration of Code2Video.</b> Given a user inquiry, Code2Video aims to render an educational
+                    video
+                    via Manim code writing: (i) the Planner converts a learning topic into a storyboard and retrieves
                     visual assets; (ii) the Coder performs parallel code synthesis with scope-guided refinement to
                     ensure efficiency and temporal consistency; (iii) the Critic uses anchor visual prompts to
                     iteratively adjust spatial layout and clarity, yielding reproducible, pedagogically structured
@@ -613,19 +675,35 @@
         $(document).ready(function () {
             $('#loadMoreBtn').click(function () {
                 const hiddenItems = $('[data-item]:hidden');
-                hiddenItems.slice(0, 10).fadeIn(); // Adjust this number to show more or fewer items
+                hiddenItems.slice(0, 2).fadeIn(); // Adjust this number to show more or fewer items
 
                 // Optionally hide the "Load More" button if there are no more hidden items
-                // if (hiddenItems.length <= 2) {
-                //     $('#loadMoreBtn').fadeOut();
-                // }
-                // 关键：在动画完成后再检查是否还有隐藏的元素
-                if ($('[data-item]:hidden').length <= 2) {
+                if (hiddenItems.length <= 2) {
                     $('#loadMoreBtn').fadeOut();
                 }
             });
         });
     </script>
+
+    <!-- <script>
+        $(document).ready(function () {
+            const batchSize = 10;
+            $('#loadMoreBtn').on('click', function () {
+                const $hidden = $('[data-item]:hidden');
+                const nHidden = $hidden.length;
+
+                // 展示本次批量
+                $hidden.slice(0, batchSize).fadeIn();
+
+                // 展示后剩余数量
+                const remaining = Math.max(nHidden - batchSize, 0);
+                if (remaining === 0) {
+                    $('#loadMoreBtn').fadeOut();
+                }
+            });
+        });
+    </script> -->
+
 
     <!-- ====== CSS（确保即使视频未加载也占位） ====== -->
     <style>
