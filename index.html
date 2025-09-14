@@ -907,10 +907,10 @@
         $(document).ready(function () {
             $('#loadMoreBtn').click(function () {
                 const hiddenItems = $('[data-item]:hidden');
-                hiddenItems.slice(0, 2).fadeIn(); // Adjust this number to show more or fewer items
+                hiddenItems.slice(0, 10).fadeIn(); // Adjust this number to show more or fewer items
 
                 // Optionally hide the "Load More" button if there are no more hidden items
-                if (hiddenItems.length <= 2) {
+                if ($('[data-item]:hidden').length <= 2) {
                     $('#loadMoreBtn').fadeOut();
                 }
             });
