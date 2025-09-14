@@ -804,6 +804,36 @@
                     <span class="carousel-control-next-icon" aria-hidden="true"></span>
                     <span class="visually-hidden">Next</span>
                 </button>
+
+                <style>
+                    /* 提高按钮层级，避免被视频覆盖；扩大左右热区；向两侧轻微外移 */
+                    #myCarousel .carousel-control-prev,
+                    #myCarousel .carousel-control-next {
+                        z-index: 5;
+                        /* 如仍被覆盖，可提升到 10/100 */
+                        width: 10%;
+                        /* 扩大点击区域 */
+                    }
+
+                    #myCarousel .carousel-control-prev {
+                        left: 0;
+                        transform: translateX(-10px);
+                        /* 向左外移 10px，可调 */
+                    }
+
+                    #myCarousel .carousel-control-next {
+                        right: 0;
+                        transform: translateX(10px);
+                        /* 向右外移 10px，可调 */
+                    }
+
+                    /* 可选：让箭头在深色视频上更清晰（添加微弱阴影） */
+                    #myCarousel .carousel-control-prev-icon,
+                    #myCarousel .carousel-control-next-icon {
+                        filter: drop-shadow(0 0 2px rgba(0, 0, 0, .6));
+                    }
+                </style>
+
             </div>
         </div>
 
