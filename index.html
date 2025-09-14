@@ -241,7 +241,7 @@
                 canvas.height = window.innerHeight;
                 canvas.width = window.innerWidth;
 
-                const letters = 'アァイィウヴエェオカガキギクケゲコゴサザシジスズセゼソゾタダチッヂツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモヤユヨラリルレロワヰヱヲンABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+                const letters = '学而时习之不亦说乎アァイィウヴエェオカガキギクケゲコゴサザシジスズセゼソゾタダチッヂツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモヤユヨラリルレロワヰヱヲンABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
                 const lettersArray = letters.split('');
 
                 const fontSize = 16;
@@ -249,16 +249,19 @@
                 const drops = Array(Math.floor(columns)).fill(1);
 
                 function draw() {
+                    // 用半透明黑色刷屏，让旧字符逐渐消失（避免初始整屏覆盖）
                     ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
                     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-                    ctx.fillStyle = '#0F0'; // 绿色
+                    // 设置更浅的绿色（加透明度，避免喧宾夺主）
+                    ctx.fillStyle = 'rgba(0, 255, 0, 0.3)';
                     ctx.font = fontSize + 'px monospace';
 
                     for (let i = 0; i < drops.length; i++) {
                         const text = lettersArray[Math.floor(Math.random() * lettersArray.length)];
                         ctx.fillText(text, i * fontSize, drops[i] * fontSize);
 
+                        // 随机重置
                         if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
                             drops[i] = 0;
                         }
@@ -274,6 +277,8 @@
                     canvas.width = window.innerWidth;
                 });
             </script>
+
+
         </section>
 
 
