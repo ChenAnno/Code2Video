@@ -1,14 +1,14 @@
 {
     "gemini": {
-        "base_url": "https://search-va.byteintl.net/gpt/openapi/online/v2/crawl/openai/deployments/gpt_openapi",
+        "base_url": "...",
         "api_version": "2024-03-01-preview",
-        "api_key": "YRXAx9q7Q3hcgaWT4uioAnWfEWADMY0T_GPT_AK",
+        "api_key": "...",
         "model": "gemini-2.5-pro-preview-05-06"
     },
     "gpt41": {
-        "base_url": "https://search-va.byteintl.net/gpt/openapi/online/v2/crawl",
+        "base_url": "...",
         "api_version": "2024-03-01-preview",
-        "api_key": "YRXAx9q7Q3hcgaWT4uioAnWfEWADMY0T_GPT_AK",
+        "api_key": "...",
         "model": "gpt-4.1-2025-04-14"
     },
     "gpt5": {
