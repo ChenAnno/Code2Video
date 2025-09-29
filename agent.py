@@ -131,7 +131,6 @@ class TeachingVideoAgent:
             self.token_usage["total_tokens"] += usage.get("total_tokens", 0)
         return response
 
-
     def get_serializable_state(self):
         """返回可以序列化保存的Agent状态"""
         return {"idx": self.idx, "knowledge_point": self.learning_topic, "folder": self.folder, "cfg": self.cfg}
@@ -469,7 +468,9 @@ class TeachingVideoAgent:
         original_code_content = self.section_codes[section.id]
 
         for attempt in range(self.max_feedback_gen_code_tries):
-            print(f"🎯 {self.learning_topic} MLLM feedback optimization {section.id} code, attempt {attempt + 1}/{self.max_feedback_gen_code_tries}")
+            print(
+                f"🎯 {self.learning_topic} MLLM feedback optimization {section.id} code, attempt {attempt + 1}/{self.max_feedback_gen_code_tries}"
+            )
 
             # === Step 2: back up original code and apply improvements ===
             if attempt > 0:
@@ -497,7 +498,9 @@ class TeachingVideoAgent:
                     print(f"⚠️ {self.learning_topic} {section.id} no optimized video path found")
                 return True
             else:
-                print(f"❌ {self.learning_topic} {section.id} MLLM optimization failed, attempt {attempt + 1}/{self.max_feedback_gen_code_tries}")
+                print(
+                    f"❌ {self.learning_topic} {section.id} MLLM optimization failed, attempt {attempt + 1}/{self.max_feedback_gen_code_tries}"
+                )
 
         return False
 
@@ -558,9 +561,13 @@ class TeachingVideoAgent:
                             if optimization_success:
                                 pass
                             else:
-                                print(f"⚠️ {self.learning_topic} {section_id} round {round+1} MLLM feedback optimization failed, using current version")
+                                print(
+                                    f"⚠️ {self.learning_topic} {section_id} round {round+1} MLLM feedback optimization failed, using current version"
+                                )
                         except Exception as e:
-                            print(f"⚠️ {self.learning_topic} {section_id} round {round+1} MLLM feedback processing exception: {str(e)}")
+                            print(
+                                f"⚠️ {self.learning_topic} {section_id} round {round+1} MLLM feedback processing exception: {str(e)}"
+                            )
                             continue
 
                 except Exception as e:
@@ -649,7 +656,9 @@ class TeachingVideoAgent:
         if successful_count == 0:
             print("❌ All section videos failed to render")
         elif failed_count > 0:
-            print(f"⚠️ {failed_count} section videos failed to render, but {successful_count} section videos rendered successfully")
+            print(
+                f"⚠️ {failed_count} section videos failed to render, but {successful_count} section videos rendered successfully"
+            )
         else:
             print("🎉 All section videos rendered successfully!")
 
@@ -759,7 +768,9 @@ def run_Code2Video(
             batch = [(i + j, kp) for j, kp in enumerate(knowledge_points[i : i + batch_size])]
             batches.append((i // batch_size, batch, folder_path))
 
-        print(f"🔄 Parallel batch processing mode: {len(batches)} batches, each with {batch_size} knowledge points, {max_workers} concurrent batches")
+        print(
+            f"🔄 Parallel batch processing mode: {len(batches)} batches, each with {batch_size} knowledge points, {max_workers} concurrent batches"
+        )
         with ProcessPoolExecutor(max_workers=max_workers) as executor:
             futures = {executor.submit(process_batch, batch, cfg): batch for batch in batches}
             for future in as_completed(futures):
@@ -828,7 +839,7 @@ def build_and_parse_args():
     parser.add_argument("--knowledge_file", type=str, default="long_video_topics_list.json")
     parser.add_argument("--iconfinder_api_key", type=str, default="")
 
-    # 基本不变参数
+    # Basically invariant parameters
     parser.add_argument("--use_feedback", action="store_true", default=False)
     parser.add_argument("--no_feedback", action="store_false", dest="use_feedback")
     parser.add_argument("--use_assets", action="store_true", default=False)
@@ -855,6 +866,16 @@ if __name__ == "__main__":
 
     api, folder_name = get_api_and_output(args.API)
     folder = Path(__file__).resolve().parent / "CASES" / f"{args.folder_prefix}_{folder_name}"
+
+    _CFG_PATH = pathlib.Path(__file__).with_name("api_config.json")
+    with _CFG_PATH.open("r", encoding="utf-8") as _f:
+        _CFG = json.load(_f)
+    iconfinder_cfg = _CFG.get("iconfinder", {})
+    args.iconfinder_api_key = iconfinder_cfg.get("api_key")
+    if args.iconfinder_api_key:
+        print(f"Iconfinder API Key: {args.iconfinder_api_key}")
+    else:
+        print("WARNING: Iconfinder API key not found in config file. Using default (None).")
 
     if args.knowledge_point:
         print(f"🔄 Single knowledge point mode: {args.knowledge_point}")
