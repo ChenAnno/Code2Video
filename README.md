@@ -182,7 +182,7 @@ We evaluate along **three complementary dimensions**:
   These videos represent the **upper bound of clarity and aesthetics** in educational video design and inform our evaluation metrics.
 * We thank all the **Show Lab @ NUS** members for support!
 * This project builds upon open-source contributions from **Manim Community** and the broader AI research ecosystem.
-* High-quality visual assets (icons) are provided by **[IconFinder](https://www.iconfinder.com/account/applications)** and  **[Icons8](https://icons8.com/icons)**, which were used to enrich the educational videos.
+* High-quality visual assets (icons) are provided by **[IconFinder](https://www.iconfinder.com/)** and  **[Icons8](https://icons8.com/icons)**, which were used to enrich the educational videos.
 
 
 ---
