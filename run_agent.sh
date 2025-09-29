@@ -8,7 +8,6 @@ ENTRY=agent.py
 # choices=["gpt-41", "claude", "gpt-5", "gpt-4o", "gpt-o4mini", "Gemini"]
 API="gpt-41"
 FOLDER_PREFIX="TEST-LIST"
-ICONFINDER_API_KEY="YOUR_API_KEY"
 
 # Hyperparameters
 MAX_CODE_TOKEN_LENGTH=10000
@@ -25,7 +24,6 @@ MAX_CONCEPTS=-1
 exec "$PY" "$ENTRY" \
   --API "$API" \
   --folder_prefix "$FOLDER_PREFIX" \
-  --iconfinder_api_key "$ICONFINDER_API_KEY" \
   --use_feedback \
   --use_assets \
   --max_code_token_length "$MAX_CODE_TOKEN_LENGTH" \
