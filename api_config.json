@@ -32,5 +32,8 @@
     "claude": {
         "base_url": "...",
         "api_key": "..."
+    },
+    "iconfinder": {
+        "api_key": "YOUR_ICONFINDER_KEY"
     }
 }
