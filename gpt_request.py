@@ -10,7 +10,7 @@ import pathlib
 
 
 # Read and cache once
-_CFG_PATH = pathlib.Path(__file__).with_name("gpt_config.json")
+_CFG_PATH = pathlib.Path(__file__).with_name("api_config.json")
 with _CFG_PATH.open("r", encoding="utf-8") as _f:
     _CFG = json.load(_f)
 
